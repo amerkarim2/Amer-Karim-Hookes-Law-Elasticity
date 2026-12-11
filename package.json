@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-hookes-law-elasticity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hooke's law and elasticity: spring constant, springs in series and parallel, stored energy, wire stress and Young modulus, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
