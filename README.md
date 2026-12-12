@@ -4,7 +4,7 @@ The elasticity part of the Thanawiya physics course: the spring constant from a
 force and an extension, springs side by side and end to end, the energy stored,
 and the stress, strain and Young modulus of a wire.
 
-Live page: <https://amerkarim114-hab.github.io/Amer-Karim-Hookes-Law-Elasticity/>
+Live page: <https://amerkarim2.github.io/Amer-Karim-Hookes-Law-Elasticity/>
 
 ## What it works out
 
@@ -35,7 +35,7 @@ between two extensions in both directions, and every refusal.
 ## Run it
 
 ```sh
-git clone https://github.com/amerkarim114-hab/Amer-Karim-Hookes-Law-Elasticity.git
+git clone https://github.com/amerkarim2/Amer-Karim-Hookes-Law-Elasticity.git
 cd Amer-Karim-Hookes-Law-Elasticity
 node --test        # 9 tests, Node 18 or newer
 ```
