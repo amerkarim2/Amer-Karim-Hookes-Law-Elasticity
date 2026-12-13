@@ -19,7 +19,7 @@ test("the spring constant from a force and an extension", () => {
 test("a zero extension is refused, because k = F / x", () => {
   const r = H.springConstant(10, 0);
   assert.equal(r.ok, false);
-  assert.match(r.reason, /cannot be zero/);
+  assert.match(r.reason, /لا تكون صفرًا/);
   assert.equal(H.springConstant(NaN, 1).ok, false);
 });
 
@@ -69,7 +69,7 @@ test("the wire card refuses impossible measurements", () => {
   assert.equal(H.wire(100, 0, 2000, 1).ok, false);
   assert.equal(H.wire(100, 2, 0, 1).ok, false);
   assert.equal(H.wire(100, 2, 2000, 0).ok, false);
-  assert.match(H.wire(100, 2, 2000, -1).reason, /positive/);
+  assert.match(H.wire(100, 2, 2000, -1).reason, /موجبًا/);
 });
 
 test("work done stretching a spring between two extensions", () => {

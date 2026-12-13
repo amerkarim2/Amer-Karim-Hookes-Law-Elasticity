@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Hooke's Law and Elasticity</title>
+<title>عامر كريم — قانون هوك والمرونة | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,Tahoma,sans-serif}
 header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
 h1{font-size:22px;margin:0 0 6px}
 header p{color:var(--dim);margin:0;font-size:14px}
@@ -17,61 +17,62 @@ main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px;direction:ltr}
 input.wide{width:220px}
-button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-family:inherit}
 .out{margin-top:12px;font-size:15px}
 .out table{border-collapse:collapse;width:100%}
 .out td{padding:5px 8px;border-bottom:1px solid var(--line)}
-.out td:first-child{color:var(--dim);width:42%}
+.out td:first-child{color:var(--dim);width:46%}
+.out td:last-child{direction:ltr;text-align:right}
 .err{color:#ff8a8a}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
 canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;border-radius:10px;display:block;margin-top:12px}
-textarea{background:#0d1017;border:1px solid #2a2f3d;color:#e8eaf0;border-radius:8px;padding:8px 10px;font:15px/1.5 ui-monospace,Menlo,monospace;width:100%;max-width:340px}
+.ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 <header>
-  <h1>Hooke's Law and Elasticity</h1>
-  <p>Spring constant, springs in series and parallel, energy stored in a stretched spring, and stress, strain and Young's modulus for a wire. Built by Amer Karim for Thanawiya physics.</p>
+  <h1>قانون هوك والمرونة</h1>
+  <p>ثابت النابض، ونابضان على التوازي وآخران على التوالي، والطاقة المخزونة في نابض مشدود، والإجهاد والانفعال ومعامل يونج لسلك. إعداد المهندس <span class="ltr">Amer Karim</span> عامر كريم لفيزياء الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Spring constant from a force and an extension</h2>
-    <p class="hint">Hook up a known force, measure the extension, and read k, the energy stored and the work done.</p>
+    <h2>١. ثابت النابض من قوة واستطالة</h2>
+    <p class="hint">علّق قوة معلومة، وقس الاستطالة، واحصل على <span class="ltr">k</span> والطاقة المخزونة والشغل المبذول.</p>
     <div class="row">
-      <label>Force F (N)<input id="sf" type="number" value="10" step="any"></label>
-      <label>Extension x (m)<input id="sx" type="number" value="0.05" step="any"></label>
-      <button id="btnSpring">Work it out</button>
+      <label>القوة <span class="ltr">F (N)</span><input id="sf" type="number" value="10" step="any"></label>
+      <label>الاستطالة <span class="ltr">x (m)</span><input id="sx" type="number" value="0.05" step="any"></label>
+      <button id="btnSpring">احسب</button>
     </div>
     <div class="out" id="outSpring"></div>
     <canvas id="plot" width="840" height="360"></canvas>
   </section>
   <section class="card">
-    <h2>2. Two springs side by side and end to end</h2>
-    <p class="hint">The same load on two springs, joined both ways.</p>
+    <h2>٢. نابضان على التوازي وعلى التوالي</h2>
+    <p class="hint">نفس الحمل على نابضين، مرة على التوازي ومرة على التوالي.</p>
     <div class="row">
-      <label>Spring 1, k (N/m)<input id="ck1" type="number" value="200" step="any"></label>
-      <label>Spring 2, k (N/m)<input id="ck2" type="number" value="300" step="any"></label>
-      <label>Load (N)<input id="cF" type="number" value="12" step="any"></label>
-      <button id="btnCombo">Work it out</button>
+      <label>النابض الأول <span class="ltr">k (N/m)</span><input id="ck1" type="number" value="200" step="any"></label>
+      <label>النابض الثاني <span class="ltr">k (N/m)</span><input id="ck2" type="number" value="300" step="any"></label>
+      <label>الحمل <span class="ltr">(N)</span><input id="cF" type="number" value="12" step="any"></label>
+      <button id="btnCombo">احسب</button>
     </div>
     <div class="out" id="outCombo"></div>
   </section>
   <section class="card">
-    <h2>3. A wire under tension</h2>
-    <p class="hint">Force in newtons, diameter and original length in millimetres, extension in millimetres.</p>
+    <h2>٣. سلك تحت شد</h2>
+    <p class="hint">القوة بالنيوتن، والقطر والطول الأصلي بالمليمتر، والاستطالة بالمليمتر.</p>
     <div class="row">
-      <label>Force F (N)<input id="wF" type="number" value="100" step="any"></label>
-      <label>Diameter (mm)<input id="wd" type="number" value="2" step="any"></label>
-      <label>Original length (mm)<input id="wL" type="number" value="1000" step="any"></label>
-      <label>Extension (mm)<input id="wdl" type="number" value="0.5" step="any"></label>
-      <button id="btnWire">Work it out</button>
+      <label>القوة <span class="ltr">F (N)</span><input id="wF" type="number" value="100" step="any"></label>
+      <label>القطر <span class="ltr">(mm)</span><input id="wd" type="number" value="2" step="any"></label>
+      <label>الطول الأصلي <span class="ltr">(mm)</span><input id="wL" type="number" value="1000" step="any"></label>
+      <label>الاستطالة <span class="ltr">(mm)</span><input id="wdl" type="number" value="0.5" step="any"></label>
+      <button id="btnWire">احسب</button>
     </div>
     <div class="out" id="outWire"></div>
   </section>
 </main>
-<footer>Amer Karim · Hooke's law and elasticity · k in N/m, stress in MPa (1 MPa = 1 N/mm²), Young's modulus in GPa. Hooke's law only holds up to the elastic limit.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · قانون هوك والمرونة · <span class="ltr">k</span> بالنيوتن لكل متر، والإجهاد بالميجاباسكال <span class="ltr">(1 MPa = 1 N/mm²)</span>، ومعامل يونج بالجيجاباسكال. قانون هوك لا يصلح إلا حتى حد المرونة.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -94,19 +95,20 @@ function axes(g, W, H, maxX, maxY) {
   g.strokeStyle = '#2a2f3d'; g.lineWidth = 1;
   g.beginPath(); g.moveTo(60, 40); g.lineTo(60, H - 50); g.lineTo(W - 40, H - 50); g.stroke();
   g.fillStyle = '#9aa3b5'; g.font = '13px system-ui';
-  g.fillText('extension x', W - 110, H - 28);
-  g.fillText('force F', 20, 34);
+  g.direction = 'ltr';
+  g.fillText('x (m)', W - 60, H - 28);
+  g.fillText('F (N)', 18, 34);
   g.fillText('0', 45, H - 34);
 }
 $('btnSpring').onclick = function(){
   var r = HookeLib.springConstant(num('sf'), num('sx'));
   if (!r.ok) { fail($('outSpring'), r.reason); return; }
   table($('outSpring'), [
-    ['Spring constant k = F / x', fmt(r.k, 4) + ' N/m'],
-    ['Elastic energy stored, 1/2 k x^2', fmt(r.pe, 4) + ' J'],
-    ['Work done by the pull, 1/2 F x', fmt(r.work, 4) + ' J'],
-    ['Force at this extension', fmt(num('sf'), 3) + ' N'],
-    ['Extension', fmt(num('sx'), 4) + ' m']
+    ['ثابت النابض <span class="ltr">k = F / x</span>', fmt(r.k, 4) + ' N/m'],
+    ['الطاقة المرنة المخزونة <span class="ltr">½ k x²</span>', fmt(r.pe, 4) + ' J'],
+    ['الشغل المبذول بالشد <span class="ltr">½ F x</span>', fmt(r.work, 4) + ' J'],
+    ['القوة عند هذه الاستطالة', fmt(num('sf'), 3) + ' N'],
+    ['الاستطالة', fmt(num('sx'), 4) + ' m']
   ]);
   var c = $('plot'); if (!c || !c.getContext) return;
   var g = c.getContext('2d'), W = 840, H = 360;
@@ -127,25 +129,25 @@ $('btnCombo').onclick = function(){
   var r = HookeLib.system(num('ck1'), num('ck2'), num('cF'));
   if (!r.ok) { fail($('outCombo'), r.reason); return; }
   table($('outCombo'), [
-    ['Side by side (parallel) stiffness', fmt(r.par, 3) + ' N/m'],
-    ['End to end (series) stiffness', fmt(r.ser, 3) + ' N/m'],
-    ['Extension, parallel', fmt(r.xPar, 4) + ' m'],
-    ['Extension, series', fmt(r.xSer, 4) + ' m'],
-    ['Energy stored, parallel', fmt(r.pePar, 4) + ' J'],
-    ['Energy stored, series', fmt(r.peSer, 4) + ' J'],
-    ['Rule', 'parallel: k1 + k2   series: k1 k2 / (k1 + k2)']
+    ['الصلابة على التوازي', fmt(r.par, 3) + ' N/m'],
+    ['الصلابة على التوالي', fmt(r.ser, 3) + ' N/m'],
+    ['الاستطالة على التوازي', fmt(r.xPar, 4) + ' m'],
+    ['الاستطالة على التوالي', fmt(r.xSer, 4) + ' m'],
+    ['الطاقة المخزونة على التوازي', fmt(r.pePar, 4) + ' J'],
+    ['الطاقة المخزونة على التوالي', fmt(r.peSer, 4) + ' J'],
+    ['القاعدة', 'parallel: k1 + k2   series: k1 k2 / (k1 + k2)']
   ]);
 };
 $('btnWire').onclick = function(){
   var r = HookeLib.wire(num('wF'), num('wd'), num('wL'), num('wdl'));
   if (!r.ok) { fail($('outWire'), r.reason); return; }
   table($('outWire'), [
-    ['Cross-section area', fmt(r.area, 4) + ' mm^2'],
-    ['Stress, F / A', fmt(r.stress, 3) + ' MPa (N/mm^2)'],
-    ['Strain, extension / length', fmt(r.strain, 6)],
-    ['Young modulus, stress / strain', fmt(r.E_GPa, 3) + ' GPa'],
-    ['Check: F L / (A x)', fmt(r.checkE, 3) + ' GPa'],
-    ['Stiffness of this wire, F / extension', fmt(r.stiffness, 3) + ' N/mm']
+    ['مساحة المقطع', fmt(r.area, 4) + ' mm²'],
+    ['الإجهاد <span class="ltr">F / A</span>', fmt(r.stress, 3) + ' MPa'],
+    ['الانفعال <span class="ltr">ΔL / L</span>', fmt(r.strain, 6)],
+    ['معامل يونج <span class="ltr">σ / ε</span>', fmt(r.E_GPa, 3) + ' GPa'],
+    ['التحقق <span class="ltr">F L / (A ΔL)</span>', fmt(r.checkE, 3) + ' GPa'],
+    ['صلابة هذا السلك <span class="ltr">F / ΔL</span>', fmt(r.stiffness, 3) + ' N/mm']
   ]);
 };
 $('btnSpring').onclick(); $('btnCombo').onclick(); $('btnWire').onclick();

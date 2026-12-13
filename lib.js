@@ -7,32 +7,32 @@
 
   // k from a known force and extension
   function springConstant(F, x) {
-    if (!fin(F) || !fin(x)) return { ok: false, reason: 'Force and extension must be numbers.' };
-    if (x === 0) return { ok: false, reason: 'The extension cannot be zero, because k = F / x.' };
+    if (!fin(F) || !fin(x)) return { ok: false, reason: 'القوة والاستطالة يجب أن تكونا أرقامًا.' };
+    if (x === 0) return { ok: false, reason: 'الاستطالة لا تكون صفرًا، لأن k = F / x.' };
     var k = Math.abs(F / x);
-    if (!(k > 0)) return { ok: false, reason: 'That gives a spring constant of zero. Check the signs.' };
+    if (!(k > 0)) return { ok: false, reason: 'هذا يعطي ثابت نابض صفرًا. راجع الإشارات.' };
     return { ok: true, k: k, pe: 0.5 * k * x * x, work: 0.5 * Math.abs(F) * Math.abs(x) };
   }
 
   function extension(k, F) {
-    if (!fin(k) || !(k > 0)) return { ok: false, reason: 'The spring constant must be a positive number.' };
-    if (!fin(F)) return { ok: false, reason: 'The force must be a number.' };
+    if (!fin(k) || !(k > 0)) return { ok: false, reason: 'ثابت النابض يجب أن يكون رقمًا موجبًا.' };
+    if (!fin(F)) return { ok: false, reason: 'القوة يجب أن تكون رقمًا.' };
     var x = F / k;
     return { ok: true, x: x, pe: 0.5 * k * x * x };
   }
 
   function springs(ks) {
     var i, ok = true, sum = 0, inv = 0;
-    if (!ks || !ks.length) return { ok: false, reason: 'Give at least one spring constant.' };
+    if (!ks || !ks.length) return { ok: false, reason: 'أدخل ثابت نابض واحدًا على الأقل.' };
     for (i = 0; i < ks.length; i++) { if (!fin(ks[i]) || !(ks[i] > 0)) { ok = false; break; } sum += ks[i]; inv += 1 / ks[i]; }
-    if (!ok) return { ok: false, reason: 'Every spring constant must be a positive number.' };
+    if (!ok) return { ok: false, reason: 'كل ثابت نابض يجب أن يكون رقمًا موجبًا.' };
     return { ok: true, parallel: sum, series: 1 / inv };
   }
 
   // Two springs side by side and end to end, with a load on each arrangement.
   function system(k1, k2, F) {
-    if (!fin(k1) || !fin(k2) || !(k1 > 0) || !(k2 > 0)) return { ok: false, reason: 'Both spring constants must be positive numbers.' };
-    if (!fin(F)) return { ok: false, reason: 'The load must be a number.' };
+    if (!fin(k1) || !fin(k2) || !(k1 > 0) || !(k2 > 0)) return { ok: false, reason: 'ثابتا النابضين يجب أن يكونا رقمين موجبين.' };
+    if (!fin(F)) return { ok: false, reason: 'الحمل يجب أن يكون رقمًا.' };
     var par = k1 + k2, ser = k1 * k2 / (k1 + k2);
     return {
       ok: true, par: par, ser: ser,
@@ -44,10 +44,10 @@
 
   // A wire under tension: F newtons, diameter in mm, original length and extension in mm.
   function wire(F, diameterMm, lengthMm, extensionMm) {
-    if (!fin(F)) return { ok: false, reason: 'The force must be a number.' };
-    if (!fin(diameterMm) || !(diameterMm > 0)) return { ok: false, reason: 'The diameter must be a positive number of millimetres.' };
-    if (!fin(lengthMm) || !(lengthMm > 0)) return { ok: false, reason: 'The original length must be a positive number of millimetres.' };
-    if (!fin(extensionMm) || extensionMm <= 0) return { ok: false, reason: 'The extension must be a positive number of millimetres.' };
+    if (!fin(F)) return { ok: false, reason: 'القوة يجب أن تكون رقمًا.' };
+    if (!fin(diameterMm) || !(diameterMm > 0)) return { ok: false, reason: 'القطر يجب أن يكون رقمًا موجبًا بالمليمتر.' };
+    if (!fin(lengthMm) || !(lengthMm > 0)) return { ok: false, reason: 'الطول الأصلي يجب أن يكون رقمًا موجبًا بالمليمتر.' };
+    if (!fin(extensionMm) || extensionMm <= 0) return { ok: false, reason: 'الاستطالة يجب أن تكون رقمًا موجبًا بالمليمتر.' };
     var area = Math.PI * Math.pow(diameterMm / 2, 2);      // mm^2
     var stress = Math.abs(F) / area;                        // N/mm^2 = MPa
     var strain = extensionMm / lengthMm;
@@ -61,8 +61,8 @@
 
   // Work done stretching a spring from x1 to x2.
   function workBetween(k, x1, x2) {
-    if (!fin(k) || !(k > 0)) return { ok: false, reason: 'The spring constant must be positive.' };
-    if (!fin(x1) || !fin(x2)) return { ok: false, reason: 'Both extensions must be numbers.' };
+    if (!fin(k) || !(k > 0)) return { ok: false, reason: 'ثابت النابض يجب أن يكون موجبًا.' };
+    if (!fin(x1) || !fin(x2)) return { ok: false, reason: 'الاستطالتان يجب أن تكونا رقمين.' };
     return { ok: true, work: 0.5 * k * (x2 * x2 - x1 * x1) };
   }
 

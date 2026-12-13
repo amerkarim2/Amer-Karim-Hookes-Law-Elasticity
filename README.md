@@ -1,5 +1,7 @@
 # Amer Karim — Hooke's Law and Elasticity
 
+The page is Arabic throughout: heading, hints, labels, buttons, table rows, chart axis captions and every refusal message. Only the quantity symbols, the equations and the units stay Latin, each inside a left-to-right span. The Latin name Amer Karim stays in the title tag and the footer so the page can be found by that name.
+
 The elasticity part of the Thanawiya physics course: the spring constant from a
 force and an extension, springs side by side and end to end, the energy stored,
 and the stress, strain and Young modulus of a wire.
